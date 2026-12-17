@@ -60,10 +60,11 @@ Per scollegarti tocca di nuovo il pulsante.
   il cui artista corrisponde, altrimenti il primo risultato. Gli abbinamenti restano in cache nel
   browser. I brani non trovati vengono segnalati nella coda e saltati.
 
-### Regole Spotify considerate (verificate a dicembre 2026)
+### Regole Spotify considerate (verificate sui changelog ufficiali fino a dicembre 2026)
 
-- Modalità di sviluppo / Personal: proprietario Premium, al massimo 5 utenti in lista,
-  `GET /search` con `limit` massimo 10 (l'app ne chiede 5).
+- Livello Personal (da dicembre 2026 è il nuovo nome della modalità di sviluppo): proprietario
+  Premium, al massimo 5 utenti in lista, `GET /search` con `limit` massimo 10 (l'app ne chiede 5);
+  il filtro `genre:` della ricerca vale per brani e artisti. Quota superata: errore 429 `QUOTA_EXCEEDED`.
 - Il campo `product` del profilo non c'è più: l'app capisce se manca Premium
   dall'evento `account_error` dell'SDK e dal motivo `PREMIUM_REQUIRED` delle risposte.
 - Redirect URI: HTTPS obbligatorio, tranne il loopback `127.0.0.1` / `[::1]`; niente `localhost`.
@@ -72,6 +73,7 @@ Per scollegarti tocca di nuovo il pulsante.
 Riferimenti: [guida alla migrazione di febbraio 2026](https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide),
 [redirect URI](https://developer.spotify.com/documentation/web-api/concepts/redirect_uri),
 [PKCE](https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow),
+[changelog di dicembre 2026](https://developer.spotify.com/personal/documentation/web-api/references/changes/december-2026),
 [Web Playback SDK](https://developer.spotify.com/documentation/web-playback-sdk).
 
 ## Struttura

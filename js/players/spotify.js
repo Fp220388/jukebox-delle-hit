@@ -1,11 +1,12 @@
 // Lettore Spotify: accesso con Authorization Code + PKCE (solo Client ID, niente secret),
 // riproduzione con il Web Playback SDK come dispositivo nel browser, ricerca dei brani.
 //
-// Regole attuali di Spotify (dicembre 2026) di cui il codice tiene conto:
+// Regole attuali di Spotify (changelog fino a dicembre 2026) di cui il codice tiene conto:
 // - redirect URI in HTTPS, o http://127.0.0.1:<porta> in locale; "localhost" non è accettato.
-// - app in modalità di sviluppo ("Personal"): il proprietario dell'app deve avere Premium e
+// - livello "Personal" (ex modalità di sviluppo): il proprietario dell'app deve avere Premium e
 //   possono accedere solo gli utenti in lista (al massimo 5), gestiti nella dashboard.
-// - GET /search: limit massimo 10 (predefinito 5).
+// - GET /search: limit massimo 10 (predefinito 5); il filtro genre: vale per brani e artisti.
+// - quota superata: 429 con reason "QUOTA_EXCEEDED".
 // - il campo "product" del profilo utente non è più disponibile: per sapere se l'account è
 //   Premium ci si affida all'evento account_error del Web Playback SDK e al motivo
 //   PREMIUM_REQUIRED delle risposte di riproduzione.
@@ -177,7 +178,7 @@ export class SpotifyPlayer extends Player {
       body: body ? JSON.stringify(body) : undefined,
     });
     if (res.status === 401 && retry) { await this._refresh(); return this.api(path, { method, body, query, retry: false }); }
-    if (res.status === 429 && retry) {
+    if (res.status === 429 && retry && res.headers.get("Retry-After")) {
       await sleep(Math.min(10, +res.headers.get("Retry-After") || 2) * 1000);
       return this.api(path, { method, body, query, retry: false });
     }
@@ -189,6 +190,7 @@ export class SpotifyPlayer extends Player {
       let msg = data?.error?.message || `Errore Spotify ${res.status}`;
       if (reason === "PREMIUM_REQUIRED") msg = MSG.premium;
       else if (reason === "NO_ACTIVE_DEVICE") msg = MSG.noDevice;
+      else if (reason === "QUOTA_EXCEEDED") msg = "Hai superato la quota di richieste a Spotify del livello Personal: riprova più tardi.";
       else if (res.status === 403 && /user may not be registered|not registered|developer/i.test(msg)) msg = MSG.allowlist;
       throw new SpotifyError(msg, res.status, reason);
     }
