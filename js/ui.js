@@ -2,13 +2,13 @@
 // Parla con i lettori solo attraverso l'interfaccia di players/player.js.
 
 import { loadCharts } from "./data.js";
-import { STYLES, FADE, keyName, mmss, col, transition, pick, seedQueue, buildMix } from "./queue.js";
+import { STYLES, FADE, keyName, mmss, col, transition, pick, seedQueue, buildMix, hasBpm, hasKey } from "./queue.js";
 import { fadeVolume } from "./players/player.js";
 import { DemoPlayer } from "./players/demo.js";
 import { SpotifyPlayer } from "./players/spotify.js";
 
 const $ = id => document.getElementById(id);
-const LS_STATE = "jk.state.v1";
+const LS_STATE = "jk.state.v2"; // v2: nuovi dati, gli id dei brani sono cambiati
 const PREVIEW_S = 12;
 
 const state = { from: 1995, to: 1999, x: 3, style: "tempo", chart: 0, genres: [], mode: "auto", manual: [], trans: "fade", off: [] };
@@ -69,7 +69,7 @@ function renderConnect() {
     : "I brani suonano qui nel browser dal tuo Spotify Premium. Tocca di nuovo per scollegare.";
   else note = "Senza account senti una base sintetica con il ritmo e la tonalità di ogni brano.";
   $("connNote").textContent = note;
-  $("demoBadge").textContent = `Classifiche dimostrative · audio: ${sp ? "Spotify" : "base sintetica"}`;
+  $("demoBadge").textContent = `Classifiche di fine anno · audio: ${sp ? "Spotify" : "base sintetica"}`;
   $("transNote").textContent = active().capabilities.fade
     ? "La dissolvenza abbassa un brano e poi alza il successivo: due brani non suonano mai insieme."
     : "Con questo collegamento il volume non è comandabile: i passaggi saranno sempre a taglio netto.";
@@ -87,19 +87,19 @@ function render() {
   $("chartNote").textContent = `Top ${state.x} per anno · ${DATA.charts[state.chart].nome} · ${state.from}–${state.to}`;
   const short = groups.length < years || groups.some(g => g.tracks.length < state.x);
   $("vetNote").textContent = `${list.length} brani da ${groups.length} ann${groups.length === 1 ? "o" : "i"} su ${years} (${poolN} candidati).`
-    + (short ? ` Il dataset dimostrativo ha pochi brani per anno: con classifiche complete ogni anno avrà la sua top ${state.x}.` : "")
+    + (short ? ` Con questi generi alcuni anni hanno meno di ${state.x} brani in classifica.` : "")
     + " Tocca un cartellino per toglierlo dalla coda o rimetterlo.";
   $("strips").innerHTML = list.length
     ? groups.map(g => `<div class="yr num">${g.y}</div>` + g.tracks.map(t =>
-      `<button type="button" class="strip" id="sp${t.id}" data-id="${t.id}" aria-pressed="${!state.off.includes(t.id)}"><span class="code num">${codes[t.id]}</span><span class="txt"><span class="t">${esc(t.t)}</span><span class="a">${esc(t.a)}</span><span class="m num">${t.bpm} BPM · ${esc(DATA.genres[t.g] || t.g)}</span></span></button>`).join("")).join("")
+      `<button type="button" class="strip" id="sp${t.id}" data-id="${t.id}" aria-pressed="${!state.off.includes(t.id)}"><span class="code num">${codes[t.id]}</span><span class="txt"><span class="t">${esc(t.t)}</span><span class="a">${esc(t.a)}</span><span class="m num">${t.pos[state.chart] ? `#${t.pos[state.chart]} · ` : ""}${hasBpm(t) ? `${t.bpm} BPM · ` : ""}${esc(DATA.genres[t.g] || t.g)}</span></span></button>`).join("")).join("")
     : `<p class="hint" style="margin:6px">Nessun brano con questi filtri. Allarga gli anni o i generi.</p>`;
 
   const S = STYLES[state.style], man = state.mode === "man";
   mix = buildMix(state.manual, codes, byId);
   $("mixTitle").textContent = S.n + (man ? " · ritoccata a mano" : "");
-  const tot = mix.reduce((s, m) => s + m.dur, 0), bp = mix.map(m => m.bpm);
+  const tot = mix.reduce((s, m) => s + m.dur, 0), bp = mix.filter(hasBpm).map(m => m.bpm);
   $("sum").innerHTML = mix.length
-    ? [`<b class="num">${mix.length}</b> brani`, `durata <b class="num">${mmss(tot)}</b>`, `<b class="num">${Math.min(...bp)}–${Math.max(...bp)}</b> BPM`].map(p => `<span class="pill">${p}</span>`).join("")
+    ? [`<b class="num">${mix.length}</b> brani`, `durata <b class="num">${mmss(tot)}</b>`, ...(bp.length ? [`<b class="num">${Math.min(...bp)}–${Math.max(...bp)}</b> BPM`] : [])].map(p => `<span class="pill">${p}</span>`).join("")
     : "";
   $("tl").innerHTML = mix.map((m, i) => `<div id="tl${i}" style="flex:${m.dur};background:${col(m.y)};color:${col(m.y)}"></div>`).join("");
   const trans = active().capabilities.fade ? state.trans : "cut";
@@ -108,7 +108,7 @@ function render() {
     const yr = !i || mix[i - 1].y !== m.y ? `<div class="qyr num">${m.y}</div>` : "";
     const miss = misses.has(m.id);
     return yr + `<div class="step${miss ? " miss" : ""}" id="st${i}"><span class="code num">${codes[m.id]}</span><div><b>${esc(m.t)}</b> <span class="ar">${esc(m.a)}</span>
-    <div class="tags"><span class="tag num">${m.bpm} BPM</span><span class="tag">${keyName(m.key)}</span><span class="tag num">da ${mmss(m.start)} per ${m.dur}s</span></div>
+    <div class="tags">${m.pos[state.chart] ? `<span class="tag num">#${m.pos[state.chart]} ${esc(DATA.charts[state.chart].nome)}</span>` : ""}${hasBpm(m) ? `<span class="tag num">${m.bpm} BPM</span>` : ""}${hasKey(m) ? `<span class="tag">${keyName(m.key)}</span>` : ""}<span class="tag num">da ${mmss(m.start)} per ${m.dur}s</span></div>
     ${miss ? `<div class="miss-note">Non trovato su ${active().name}: verrà saltato.</div>` : ""}
     ${man ? `<div class="edit"><button type="button" class="chromebtn" data-mv="-1" data-i="${i}" aria-label="Sposta su" ${i ? "" : "disabled"}>↑</button><button type="button" class="chromebtn" data-mv="1" data-i="${i}" aria-label="Sposta giù" ${i < mix.length - 1 ? "" : "disabled"}>↓</button>
       <div class="field"><label for="cs${i}">Inizio s</label><input id="cs${i}" type="number" min="0" max="600" value="${m.start}" data-k="start" data-i="${i}" inputmode="numeric"></div>

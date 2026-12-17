@@ -14,11 +14,14 @@ export const ROOT = { "1A": 8, "2A": 3, "3A": 10, "4A": 5, "5A": 0, "6A": 7, "7A
   "1B": 11, "2B": 6, "3B": 1, "4B": 8, "5B": 3, "6B": 10, "7B": 5, "8B": 0, "9B": 7, "10B": 2, "11B": 9, "12B": 4 };
 const NOTE = ["Do", "Do♯", "Re", "Mi♭", "Mi", "Fa", "Fa♯", "Sol", "La♭", "La", "Si♭", "Si"];
 
-export const keyName = k => (k in ROOT ? NOTE[ROOT[k]] + (k.endsWith("A") ? " min" : " magg") : "—");
+export const keyName = k => (k && k in ROOT ? NOTE[ROOT[k]] + (k.endsWith("A") ? " min" : " magg") : "—");
 export const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 export const col = y => DEC[Math.floor(y / 10)] || "#35e0ff";
 export const letter = i => (i < 26 ? String.fromCharCode(65 + i)
   : String.fromCharCode(65 + Math.floor(i / 26) - 1) + String.fromCharCode(65 + (i % 26)));
+
+export const hasBpm = t => Number.isFinite(t.bpm) && t.bpm > 0;
+export const hasKey = t => Boolean(t.key && t.key in ROOT);
 
 // distanza sulla ruota Camelot (0 = stessa tonalità)
 export function kd(a, b) {
@@ -35,7 +38,15 @@ function median(a) {
 }
 
 // ordina i brani di UN anno secondo lo stile
+// I brani senza BPM o tonalità restano in fondo all'anno, in ordine di classifica.
 export function order(l, style) {
+  if (!l.length || style === "tempo") return [...l];
+  const need = style === "dj" ? t => hasBpm(t) && hasKey(t) : hasBpm;
+  const known = l.filter(need), rest = l.filter(t => !need(t));
+  return [...orderKnown(known, style), ...rest];
+}
+
+function orderKnown(l, style) {
   if (!l.length) return [];
   let o = [...l];
   const med = median(l.map(x => x.bpm));
@@ -60,21 +71,24 @@ export function order(l, style) {
 
 // giudizio sul passaggio da a a b
 export function transition(a, b, trans) {
+  const how = trans === "cut" ? "taglio netto" : `dissolvenza ${FADE}s + ${FADE}s`;
+  if (!hasBpm(a) || !hasBpm(b) || !hasKey(a) || !hasKey(b)) return { cls: "", txt: `→ ${how}` };
   const d = kd(a.key, b.key), gap = Math.abs(b.bpm - a.bpm) / a.bpm;
   const cls = d <= 1 && gap < 0.08 ? "ok" : d <= 2 && gap < 0.2 ? "mid" : "bad";
   const h = d <= 1 ? "tonalità compatibili" : d <= 2 ? "tonalità vicine" : "tonalità distanti";
   const v = gap < 0.08 ? "velocità simile" : gap < 0.2 ? "velocità un po' diversa" : "salto di velocità";
-  return { cls, txt: `→ ${trans === "cut" ? "taglio netto" : `dissolvenza ${FADE}s + ${FADE}s`} · ${h} · ${v}` };
+  return { cls, txt: `→ ${how} · ${h} · ${v}` };
 }
 
-// Primi X di OGNI anno del periodo, nella classifica scelta, filtrati per genere.
+// Primi X di OGNI anno del periodo, nella classifica scelta (punteggio più alto = posizione
+// più alta), filtrati per genere. Un brano assente da quella classifica (punteggio 0) è escluso.
 // Restituisce i gruppi per anno, i codici da jukebox (A1, A2… B1…) e il numero di candidati.
 export function pick(tracks, st) {
   const groups = [], codes = {};
   let pool = 0;
   for (let y = st.from; y <= st.to; y++) {
     const all = tracks
-      .filter(t => t.y === y && (!st.genres.length || st.genres.includes(t.g)))
+      .filter(t => t.y === y && t.pop[st.chart] > 0 && (!st.genres.length || st.genres.includes(t.g)))
       .sort((a, b) => b.pop[st.chart] - a.pop[st.chart]);
     pool += all.length;
     const top = all.slice(0, st.x);

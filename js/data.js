@@ -1,10 +1,12 @@
-// Carica le classifiche dimostrative e le porta nella forma interna usata da queue.js e ui.js.
+// Carica le classifiche (data/charts-demo.json) e le porta nella forma interna usata da queue.js e ui.js.
 //
 // Schema di data/charts-demo.json:
 //   classifiche: [{id, nome}]           l'ordine decide l'indice usato nei punteggi
 //   generi:      {chiave: nome}
-//   brani:       [{titolo, artista, anno, bpm, tonalita (Camelot, es. "8A"), genere,
-//                  punteggi: {<id classifica>: numero}}]   più alto = più in alto in classifica
+//   brani:       [{titolo, artista, anno, genere,
+//                  bpm, tonalita (Camelot, es. "8A")       facoltativi: null se non noti
+//                  punteggi:  {<id classifica>: numero}   più alto = più in alto; 0 = assente
+//                  posizioni: {<id classifica>: numero}}] posizione mostrata (#1, #2…), facoltativa
 
 export async function loadCharts(url = "data/charts-demo.json") {
   const res = await fetch(url, { cache: "no-cache" });
@@ -20,6 +22,7 @@ export async function loadCharts(url = "data/charts-demo.json") {
     key: b.tonalita,
     g: b.genere,
     pop: charts.map(c => b.punteggi?.[c.id] ?? 0),
+    pos: charts.map(c => b.posizioni?.[c.id] ?? null),
   }));
   const years = tracks.map(t => t.y);
   return {

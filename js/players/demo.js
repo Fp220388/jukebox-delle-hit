@@ -49,11 +49,12 @@ export class DemoPlayer extends Player {
     this.bus = this.ctx.createGain();
     this.bus.gain.value = this.vol ?? 1;
     this.bus.connect(this.master);
-    const beat = 60 / t.bpm;
+    const bpm = t.bpm > 0 ? t.bpm : 120, key = t.key in ROOT ? t.key : "8A"; // valori di riserva
+    const beat = 60 / bpm;
     this.cur = {
       t, beat,
-      f: 55 * Math.pow(2, ((ROOT[t.key] ?? 0) + 3) % 12 / 12),
-      minor: t.key.endsWith("A"),
+      f: 55 * Math.pow(2, (ROOT[key] + 3) % 12 / 12),
+      minor: key.endsWith("A"),
       b: Math.floor(startMs / 1000 / beat),
       next: this.ctx.currentTime + 0.05,
     };

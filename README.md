@@ -22,7 +22,8 @@ Funziona su GitHub Pages ed è pensato prima di tutto per il telefono.
 5. **Avvia** suona un'anteprima di 12 secondi per brano; **Completa** suona le durate della coda;
    **Ferma** ferma tutto.
 
-Le scelte restano salvate nel browser (localStorage).
+Ogni brano mostra la sua posizione nella classifica scelta (#1, #2…). Le scelte restano
+salvate nel browser (localStorage).
 
 ## Collegare Spotify
 
@@ -110,20 +111,47 @@ per la dissolvenza, `disconnect()`. Per aggiungere Apple Music si implementa
 
 ### Dati
 
-`data/charts-demo.json` contiene classifiche **dimostrative**, non reali:
+`data/charts-demo.json` contiene le **classifiche di fine anno dal 1980 al 2024**, con i primi 20
+brani di ogni anno per classifica (1.697 brani in tutto):
+
+- **Stati Uniti**: Billboard Year-End Hot 100, dalle pagine Wikipedia
+  "Billboard Year-End Hot 100 singles of &lt;anno&gt;".
+- **Italia**: Top annuali singoli di [Hit Parade Italia](https://www.hitparadeitalia.it/hp_yends/hpe1995.htm).
+- **Globale**: media dei punteggi delle due classifiche (un brano assente da una vale 0 lì),
+  poi riordinata anno per anno.
+- **Generi**: presi dalla scheda Wikipedia del brano o, se manca, dell'artista, e raggruppati in
+  Pop, Rock, Dance, Hip-hop / R&B, Latin, Country. Sono approssimativi; senza informazioni il
+  brano va in Pop.
+- **BPM e tonalità** sono noti solo per i brani del prototipo. Per gli altri valgono `null`:
+  negli stili Set armonico, Megamix e Salita di energia quei brani restano in fondo al loro anno,
+  in ordine di classifica.
+
+Schema:
 
 ```json
 {
   "classifiche": [{"id": "globale", "nome": "Globale"}, …],
   "generi": {"pop": "Pop", …},
-  "brani": [{"titolo": "…", "artista": "…", "anno": 1983, "bpm": 117,
-             "tonalita": "11A", "genere": "pop",
-             "punteggi": {"globale": 98, "usa": 99, "italia": 90}}]
+  "brani": [{"titolo": "…", "artista": "…", "anno": 1983, "genere": "pop",
+             "bpm": 117, "tonalita": "11A",
+             "punteggi": {"globale": 38, "usa": 20, "italia": 14},
+             "posizioni": {"globale": 3, "usa": 1, "italia": 7}}]
 }
 ```
 
-`tonalita` è in notazione Camelot. Punteggio più alto = posizione più alta in quella classifica.
-Per usare classifiche vere basta sostituire il file mantenendo lo stesso schema.
+`punteggi`: più alto = più in alto; 0 = brano assente da quella classifica. `posizioni` è la
+posizione mostrata (#1, #2…). `tonalita` è in notazione Camelot. "Top per anno" prende, per ogni
+anno, i primi X brani della classifica scelta (dopo il filtro per genere).
+
+Per rigenerare il file servono gli script in `tools/` (Python 3, nessuna libreria esterna):
+scarica le pagine in una cartella `raw/` (`bb<anno>.txt` = wikitext Billboard,
+`hpi<anno>.htm` = pagina Hit Parade Italia), poi
+
+```sh
+python3 tools/parse.py raw charts.json
+python3 tools/genres.py charts.json genres-cache.json
+python3 tools/build.py charts.json genres-cache.json data/charts-demo.json data/charts-demo.json
+```
 
 ## Prova in locale
 
