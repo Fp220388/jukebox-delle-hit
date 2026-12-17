@@ -1,0 +1,66 @@
+{
+ "nota": "Dati dimostrativi del prototipo: non sono classifiche reali.",
+ "classifiche": [
+  {
+   "id": "globale",
+   "nome": "Globale"
+  },
+  {
+   "id": "usa",
+   "nome": "Stati Uniti"
+  },
+  {
+   "id": "italia",
+   "nome": "Italia"
+  }
+ ],
+ "generi": {
+  "pop": "Pop",
+  "rock": "Rock",
+  "dance": "Dance",
+  "hiphop": "Hip-hop / R&B",
+  "latin": "Latin"
+ },
+ "brani": [
+  {"titolo": "Billie Jean","artista": "Michael Jackson","anno": 1983,"bpm": 117,"tonalita": "11A","genere": "pop","punteggi": {"globale": 98,"usa": 99,"italia": 90}},
+  {"titolo": "Every Breath You Take","artista": "The Police","anno": 1983,"bpm": 117,"tonalita": "4B","genere": "rock","punteggi": {"globale": 95,"usa": 97,"italia": 85}},
+  {"titolo": "Take On Me","artista": "a-ha","anno": 1985,"bpm": 169,"tonalita": "11B","genere": "pop","punteggi": {"globale": 93,"usa": 90,"italia": 88}},
+  {"titolo": "Sweet Child o' Mine","artista": "Guns N' Roses","anno": 1988,"bpm": 125,"tonalita": "3B","genere": "rock","punteggi": {"globale": 92,"usa": 93,"italia": 80}},
+  {"titolo": "Like a Prayer","artista": "Madonna","anno": 1989,"bpm": 111,"tonalita": "7A","genere": "pop","punteggi": {"globale": 90,"usa": 91,"italia": 89}},
+  {"titolo": "Smells Like Teen Spirit","artista": "Nirvana","anno": 1991,"bpm": 117,"tonalita": "4A","genere": "rock","punteggi": {"globale": 96,"usa": 92,"italia": 84}},
+  {"titolo": "I Will Always Love You","artista": "Whitney Houston","anno": 1992,"bpm": 67,"tonalita": "11B","genere": "pop","punteggi": {"globale": 94,"usa": 98,"italia": 86}},
+  {"titolo": "Rhythm Is a Dancer","artista": "Snap!","anno": 1992,"bpm": 124,"tonalita": "8A","genere": "dance","punteggi": {"globale": 85,"usa": 80,"italia": 90}},
+  {"titolo": "Macarena","artista": "Los del Río","anno": 1996,"bpm": 103,"tonalita": "4B","genere": "latin","punteggi": {"globale": 91,"usa": 96,"italia": 92}},
+  {"titolo": "Wannabe","artista": "Spice Girls","anno": 1996,"bpm": 110,"tonalita": "1B","genere": "pop","punteggi": {"globale": 92,"usa": 90,"italia": 88}},
+  {"titolo": "...Baby One More Time","artista": "Britney Spears","anno": 1998,"bpm": 93,"tonalita": "5A","genere": "pop","punteggi": {"globale": 95,"usa": 94,"italia": 90}},
+  {"titolo": "Blue (Da Ba Dee)","artista": "Eiffel 65","anno": 1999,"bpm": 128,"tonalita": "6A","genere": "dance","punteggi": {"globale": 86,"usa": 82,"italia": 95}},
+  {"titolo": "One More Time","artista": "Daft Punk","anno": 2000,"bpm": 123,"tonalita": "3A","genere": "dance","punteggi": {"globale": 90,"usa": 80,"italia": 88}},
+  {"titolo": "Hey Ya!","artista": "OutKast","anno": 2003,"bpm": 160,"tonalita": "9B","genere": "hiphop","punteggi": {"globale": 94,"usa": 96,"italia": 78}},
+  {"titolo": "Crazy in Love","artista": "Beyoncé","anno": 2003,"bpm": 99,"tonalita": "7A","genere": "hiphop","punteggi": {"globale": 93,"usa": 95,"italia": 80}},
+  {"titolo": "Yeah!","artista": "Usher","anno": 2004,"bpm": 105,"tonalita": "6A","genere": "hiphop","punteggi": {"globale": 92,"usa": 97,"italia": 74}},
+  {"titolo": "Umbrella","artista": "Rihanna","anno": 2007,"bpm": 87,"tonalita": "3A","genere": "pop","punteggi": {"globale": 93,"usa": 94,"italia": 86}},
+  {"titolo": "Poker Face","artista": "Lady Gaga","anno": 2008,"bpm": 119,"tonalita": "1A","genere": "dance","punteggi": {"globale": 94,"usa": 95,"italia": 90}},
+  {"titolo": "Rolling in the Deep","artista": "Adele","anno": 2010,"bpm": 105,"tonalita": "5A","genere": "pop","punteggi": {"globale": 95,"usa": 97,"italia": 89}},
+  {"titolo": "Happy","artista": "Pharrell Williams","anno": 2013,"bpm": 160,"tonalita": "4A","genere": "pop","punteggi": {"globale": 93,"usa": 96,"italia": 91}},
+  {"titolo": "Uptown Funk","artista": "Mark Ronson ft. Bruno Mars","anno": 2014,"bpm": 115,"tonalita": "7A","genere": "pop","punteggi": {"globale": 96,"usa": 98,"italia": 87}},
+  {"titolo": "Shape of You","artista": "Ed Sheeran","anno": 2017,"bpm": 96,"tonalita": "12A","genere": "pop","punteggi": {"globale": 97,"usa": 97,"italia": 93}},
+  {"titolo": "Despacito","artista": "Luis Fonsi","anno": 2017,"bpm": 89,"tonalita": "10A","genere": "latin","punteggi": {"globale": 96,"usa": 96,"italia": 95}},
+  {"titolo": "Blinding Lights","artista": "The Weeknd","anno": 2019,"bpm": 171,"tonalita": "4A","genere": "dance","punteggi": {"globale": 99,"usa": 99,"italia": 92}},
+  {"titolo": "Levitating","artista": "Dua Lipa","anno": 2020,"bpm": 103,"tonalita": "10A","genere": "dance","punteggi": {"globale": 94,"usa": 96,"italia": 85}},
+  {"titolo": "drivers license","artista": "Olivia Rodrigo","anno": 2021,"bpm": 144,"tonalita": "6B","genere": "pop","punteggi": {"globale": 92,"usa": 95,"italia": 70}},
+  {"titolo": "As It Was","artista": "Harry Styles","anno": 2022,"bpm": 174,"tonalita": "11A","genere": "pop","punteggi": {"globale": 96,"usa": 96,"italia": 90}},
+  {"titolo": "Flowers","artista": "Miley Cyrus","anno": 2023,"bpm": 118,"tonalita": "8A","genere": "pop","punteggi": {"globale": 95,"usa": 96,"italia": 91}},
+  {"titolo": "Sarà perché ti amo","artista": "Ricchi e Poveri","anno": 1981,"bpm": 126,"tonalita": "12B","genere": "pop","punteggi": {"globale": 60,"usa": 20,"italia": 96}},
+  {"titolo": "Felicità","artista": "Al Bano e Romina Power","anno": 1982,"bpm": 112,"tonalita": "8B","genere": "pop","punteggi": {"globale": 55,"usa": 15,"italia": 94}},
+  {"titolo": "L'italiano","artista": "Toto Cutugno","anno": 1983,"bpm": 110,"tonalita": "5A","genere": "pop","punteggi": {"globale": 58,"usa": 15,"italia": 97}},
+  {"titolo": "La solitudine","artista": "Laura Pausini","anno": 1993,"bpm": 80,"tonalita": "9B","genere": "pop","punteggi": {"globale": 60,"usa": 20,"italia": 97}},
+  {"titolo": "Laura non c'è","artista": "Nek","anno": 1997,"bpm": 100,"tonalita": "8A","genere": "pop","punteggi": {"globale": 55,"usa": 15,"italia": 95}},
+  {"titolo": "50 Special","artista": "Lùnapop","anno": 1999,"bpm": 150,"tonalita": "10B","genere": "pop","punteggi": {"globale": 40,"usa": 10,"italia": 96}},
+  {"titolo": "Tre parole","artista": "Valeria Rossi","anno": 2001,"bpm": 106,"tonalita": "9B","genere": "pop","punteggi": {"globale": 35,"usa": 10,"italia": 94}},
+  {"titolo": "Roma-Bangkok","artista": "Baby K ft. Giusy Ferreri","anno": 2015,"bpm": 104,"tonalita": "6A","genere": "pop","punteggi": {"globale": 50,"usa": 10,"italia": 98}},
+  {"titolo": "Soldi","artista": "Mahmood","anno": 2019,"bpm": 95,"tonalita": "2A","genere": "hiphop","punteggi": {"globale": 70,"usa": 20,"italia": 98}},
+  {"titolo": "Zitti e buoni","artista": "Måneskin","anno": 2021,"bpm": 103,"tonalita": "9A","genere": "rock","punteggi": {"globale": 75,"usa": 40,"italia": 97}},
+  {"titolo": "Brividi","artista": "Mahmood e Blanco","anno": 2022,"bpm": 123,"tonalita": "7B","genere": "pop","punteggi": {"globale": 62,"usa": 15,"italia": 99}},
+  {"titolo": "Italodisco","artista": "The Kolors","anno": 2023,"bpm": 122,"tonalita": "8A","genere": "dance","punteggi": {"globale": 60,"usa": 10,"italia": 99}}
+ ]
+}

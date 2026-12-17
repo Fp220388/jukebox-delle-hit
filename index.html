@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#150a10">
+<title>Jukebox delle hit</title>
+<meta name="description" content="Jukebox rétro: scegli classifica, anni, generi e quanti brani per anno, e la macchina li suona da Spotify uno dopo l'altro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Barlow+Condensed:wght@500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/jukebox.css">
+<script type="module" src="js/ui.js"></script>
+</head>
+<body>
+<main>
+
+<header class="arch">
+  <h1 class="logo">JUKEBOX</h1>
+  <div class="sub">delle hit</div>
+  <div class="deck">
+    <svg viewBox="0 0 216 216" aria-hidden="true"><circle cx="108" cy="108" r="102" fill="none" stroke="#3b2330" stroke-width="5"/><circle id="arc" cx="108" cy="108" r="102" fill="none" stroke="#35e0ff" stroke-width="5" stroke-linecap="round" stroke-dasharray="641" stroke-dashoffset="641" style="filter:drop-shadow(0 0 5px currentColor)"/></svg>
+    <div class="disc" id="disc"><div class="lab num" id="lab">A1</div></div>
+  </div>
+  <div class="now" aria-live="polite"><b id="nowT">Caricamento…</b><span id="nowA">La macchina suona la coda, un brano dopo l'altro</span></div>
+  <span class="demo" id="demoBadge">Classifiche dimostrative</span>
+</header>
+
+<p class="msg" id="msg" role="status" hidden></p>
+
+<section class="plate" aria-label="Comandi">
+  <div class="row">
+    <button id="connect" type="button" class="chromebtn"></button>
+    <span class="hint" id="connNote" style="flex:1 1 180px"></span>
+  </div>
+  <div class="row">
+    <div class="field" style="flex-basis:100%"><label for="chart">Classifica</label>
+      <select id="chart"></select></div>
+    <div class="field"><label for="from">Dal</label><select id="from"></select></div>
+    <div class="field"><label for="to">Al</label><select id="to"></select></div>
+    <div class="field"><label for="topx">Top per anno</label><input id="topx" type="number" min="1" max="15" value="3" inputmode="numeric"></div>
+  </div>
+  <div><div class="lbl" id="gl">Generi</div><div class="keys" id="genres" role="group" aria-labelledby="gl"></div></div>
+  <div><div class="lbl" id="stl">Stile della scaletta</div><div class="keys big" role="radiogroup" aria-labelledby="stl" id="styles"></div></div>
+  <div><div class="lbl" id="trl">Transizione</div>
+    <div class="keys" role="radiogroup" aria-labelledby="trl" id="trans">
+      <label><input class="sr" type="radio" name="trans" id="t_fade" value="fade" checked>Dissolvenza</label>
+      <label><input class="sr" type="radio" name="trans" id="t_cut" value="cut">Taglio netto</label>
+    </div>
+    <div class="hint" id="transNote" style="margin-top:8px">La dissolvenza abbassa un brano e poi alza il successivo: due brani non suonano mai insieme.</div></div>
+</section>
+
+<section aria-labelledby="vt">
+  <div class="head"><h2 id="vt">Vetrina</h2><span id="chartNote"></span></div>
+  <div class="strips" id="strips"></div>
+  <p class="hint" id="vetNote" style="margin:8px 4px 0"></p>
+</section>
+
+<section class="queue" aria-labelledby="qt">
+  <div class="head" style="margin:0 0 8px"><h2 id="qt">Coda</h2><span id="mixTitle"></span></div>
+  <div class="keys" role="radiogroup" aria-label="Modalità">
+    <label><input class="sr" type="radio" name="mode" id="m_auto" value="auto" checked>Automatica</label>
+    <label><input class="sr" type="radio" name="mode" id="m_man" value="man">Manuale</label>
+  </div>
+  <div class="pills" id="sum"></div>
+  <div class="tl" id="tl" aria-hidden="true"></div>
+  <div id="steps"></div>
+</section>
+
+<div class="bar">
+  <button id="playBtn" type="button" class="chromebtn">Completa</button>
+  <button id="prevBtn" type="button" class="coin" aria-label="Avvia anteprima rapida, 12 secondi per brano">Avvia</button>
+  <button id="stopBtn" type="button" class="chromebtn">Ferma</button>
+</div>
+
+</main>
+</body>
+</html>
