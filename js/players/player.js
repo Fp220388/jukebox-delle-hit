@@ -3,7 +3,8 @@
 //
 //   connect()                    -> Promise<boolean>  collega il servizio (può reindirizzare al login)
 //   isConnected()                -> boolean
-//   findTrack({titolo, artista}) -> Promise<string|null>  id del brano nel servizio, o null
+//   findTrack({titolo, artista, genere}) -> Promise<string|null>  id del brano nel servizio, o null
+//                                   (genere è la chiave del dataset, es. "hiphop"; facoltativo)
 //   play(id, inizioMs)           -> Promise  suona il brano da inizioMs (sostituisce quello in corso)
 //   pause()                      -> Promise
 //   onStateChange(callback)      -> funzione per annullare l'iscrizione

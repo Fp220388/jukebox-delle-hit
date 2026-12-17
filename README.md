@@ -54,8 +54,9 @@ Per scollegarti tocca di nuovo il pulsante.
 - Su molti browser mobili il Web Playback SDK non funziona. In quel caso l'app comanda
   l'**app Spotify** del dispositivo: aprila, fai partire e fermare un brano qualsiasi, poi
   premi Avvia. In questa modalità il volume non è comandabile e i passaggi sono a taglio netto.
-- **Abbinamento dei brani**: ricerca per titolo e artista principale
-  (`track:"…" artist:"…"`, poi ricerca libera se non trova nulla). Si sceglie il primo risultato
+- **Abbinamento dei brani**: ricerca per titolo, artista principale e genere
+  (`track:"…" artist:"…" genre:"…"`); se non trova nulla riprova senza genere, poi con una
+  ricerca libera. Si sceglie il primo risultato
   il cui artista corrisponde, altrimenti il primo risultato. Gli abbinamenti restano in cache nel
   browser. I brani non trovati vengono segnalati nella coda e saltati.
 
@@ -94,7 +95,7 @@ data/charts-demo.json    dati dimostrativi
 ```
 connect()                    collega il servizio
 isConnected()
-findTrack({titolo, artista}) -> id o null
+findTrack({titolo, artista, genere}) -> id o null
 play(id, inizioMs)
 pause()
 onStateChange(callback)

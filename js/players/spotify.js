@@ -27,7 +27,9 @@ const SCOPES = [
 
 const LS_TOKEN = "jk.spotify.token";
 const LS_PKCE = "jk.spotify.pkce";
-const LS_MATCH = "jk.spotify.match.v1";
+const LS_MATCH = "jk.spotify.match.v2";
+// generi del dataset -> nome del genere per il filtro genre: della ricerca Spotify
+const GENRE_Q = { pop: "pop", rock: "rock", dance: "dance", hiphop: "hip hop", latin: "latin" };
 
 const MSG = {
   noClientId: "Manca il Client ID di Spotify: inseriscilo in js/config.js (vedi README).",
@@ -236,7 +238,7 @@ export class SpotifyPlayer extends Player {
     try { this.sdk?.activateElement?.(); } catch { /* facoltativo */ }
   }
 
-  async findTrack({ titolo, artista }) {
+  async findTrack({ titolo, artista, genere }) {
     const key = `${titolo}|${artista}`.toLowerCase();
     const cache = JSON.parse(localStorage.getItem(LS_MATCH) || "{}");
     if (cache[key]) return cache[key];
@@ -244,7 +246,10 @@ export class SpotifyPlayer extends Player {
     const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
     const want = norm(main);
     const clean = s => s.replace(/"/g, "");
+    // dalla più precisa alla più larga: titolo + artista + genere, poi senza genere, poi testo libero
+    const g = GENRE_Q[genere] || genere;
     const tries = [
+      ...(g ? [`track:"${clean(titolo)}" artist:"${clean(main)}" genre:"${clean(g)}"`] : []),
       `track:"${clean(titolo)}" artist:"${clean(main)}"`,
       `${clean(titolo)} ${clean(main)}`,
     ];

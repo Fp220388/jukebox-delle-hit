@@ -10,10 +10,11 @@
 //     connect()      MusicKit.configure({developerToken, app:{name:"Jukebox delle hit"}}) e
 //                    music.authorize() per il Music User Token (serve un abbonamento Apple Music)
 //     isConnected()  music.isAuthorized
-//     findTrack({titolo, artista})
+//     findTrack({titolo, artista, genere})
 //                    music.api.music("/v1/catalog/{storefront}/search",
 //                      {term: `${titolo} ${artista}`, types: "songs", limit: 5})
-//                    -> primo risultato con artista compatibile, id del catalogo o null
+//                    -> primo risultato con artista compatibile (a parità, quello con genreNames
+//                    vicino al genere), id del catalogo o null
 //     play(id, inizioMs)
 //                    music.setQueue({song: id}), music.play(), poi music.seekToTime(inizioMs/1000)
 //     pause()        music.pause()

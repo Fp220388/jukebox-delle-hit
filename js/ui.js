@@ -193,7 +193,7 @@ async function playMix(limit) {
     for (let i = 0; i < items.length; i++) {
       if (r.aborted) return;
       if (player !== demo) $("nowT").textContent = `Cerco i brani su ${player.name}… ${i + 1}/${items.length}`;
-      const id = await player.findTrack({ titolo: items[i].t, artista: items[i].a });
+      const id = await player.findTrack({ titolo: items[i].t, artista: items[i].a, genere: items[i].g });
       ids.push(id);
       if (!id) misses.add(items[i].id);
     }
